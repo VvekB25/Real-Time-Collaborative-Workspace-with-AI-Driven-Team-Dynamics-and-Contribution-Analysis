@@ -1,0 +1,102 @@
+[
+  {
+    "id": "sample-balanced",
+    "sessionId": "660000000000000000000001",
+    "reportFile": "balanced_team_report.json",
+    "title": "High-Performing Balanced Team",
+    "topic": "E-Commerce Incident Response: 50K Concurrency DB Pool Exhaustion",
+    "archetype": "🏆 Balanced & Collaborative",
+    "tagline": "High equity, shared leadership, and continuous constructive idea synthesis.",
+    "businessTakeaway": "Demonstrates optimal collective intelligence. All 4 engineers contribute evenly, build on ideas, and converge smoothly without prolonged deadlocks.",
+    "badgeColor": "#10b981",
+    "participantCount": 4,
+    "messageCount": 36,
+    "overallScore": 0.865,
+    "scoreLabel": "Excellent",
+    "equity": 1,
+    "explorationScore": 0.865,
+    "networkDensity": 0.9167,
+    "stuckCount": 0,
+    "participants": [
+      "Alice",
+      "Bob",
+      "Carol",
+      "Dave"
+    ]
+  },
+  {
+    "id": "sample-exploratory",
+    "sessionId": "660000000000000000000002",
+    "reportFile": "highly_exploratory_report.json",
+    "title": "Creative Exploration & Ideation",
+    "topic": "Web Performance Architecture: 8s to <2s Load Time Transformation",
+    "archetype": "💡 Divergent & Exploratory",
+    "tagline": "Rapid concept branching across multiple technical domains.",
+    "businessTakeaway": "Highlights semantic clustering power. CollabLens maps 5 separate topic domains (bundle splitting, DB indexes, CDN caching, SSR) with high exploration score.",
+    "badgeColor": "#3b82f6",
+    "participantCount": 4,
+    "messageCount": 38,
+    "overallScore": 0.851,
+    "scoreLabel": "Excellent",
+    "equity": 0.974,
+    "explorationScore": 0.811,
+    "networkDensity": 1,
+    "stuckCount": 1,
+    "participants": [
+      "Zara",
+      "Vik",
+      "Maya",
+      "Arjun"
+    ]
+  },
+  {
+    "id": "sample-dominant",
+    "sessionId": "660000000000000000000003",
+    "reportFile": "one_dominant_report.json",
+    "title": "Dominant Participant Imbalance",
+    "topic": "Food Delivery Platform Multi-Tenant REST API Design",
+    "archetype": "⚠️ Discussion Monopoly & Low Equity",
+    "tagline": "Single participant monopolizes conversation, lowering psychological safety.",
+    "businessTakeaway": "Flags critical team failure mode. Raj accounts for >60% of dialogue; CollabLens quantifies the low Gini equity (55%) and hub-and-spoke isolation of other members.",
+    "badgeColor": "#f59e0b",
+    "participantCount": 4,
+    "messageCount": 32,
+    "overallScore": 0.683,
+    "scoreLabel": "Good",
+    "equity": 0.547,
+    "explorationScore": 0.582,
+    "networkDensity": 0.75,
+    "stuckCount": 0,
+    "participants": [
+      "Raj",
+      "Meera",
+      "Anil",
+      "Priya"
+    ]
+  },
+  {
+    "id": "sample-stuck",
+    "sessionId": "660000000000000000000004",
+    "reportFile": "stuck_then_recovered_report.json",
+    "title": "Stagnation & Rapid Recovery",
+    "topic": "Search Autocomplete Architecture: 1M-Word Prefix Matching Tradeoffs",
+    "archetype": "🔄 Stuck Deadlock & Recovery",
+    "tagline": "Conversational circularity detected, followed by consensus breakthrough.",
+    "businessTakeaway": "Demonstrates real-time temporal stuck detection. Identifies circular arguments and sentiment dips, then automatically credits the member who broke the deadlock.",
+    "badgeColor": "#8b5cf6",
+    "participantCount": 4,
+    "messageCount": 33,
+    "overallScore": 0.732,
+    "scoreLabel": "Good",
+    "equity": 0.977,
+    "explorationScore": 0.362,
+    "networkDensity": 1,
+    "stuckCount": 3,
+    "participants": [
+      "Emma",
+      "Liam",
+      "Sofia",
+      "Noah"
+    ]
+  }
+]

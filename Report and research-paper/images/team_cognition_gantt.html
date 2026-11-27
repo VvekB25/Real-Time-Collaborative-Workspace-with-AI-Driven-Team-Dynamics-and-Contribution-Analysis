@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Cognition Analysis Platform — Gantt Chart</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    background: #f5f6fa;
+  }
+
+  .gantt-wrapper {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 22px 14px;
+    background: linear-gradient(180deg, #ffffff 0%, #f0f2f8 100%);
+  }
+
+  /* ===== HEADER ===== */
+  .g-header {
+    text-align: center;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+  }
+  .g-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1e293b;
+    letter-spacing: -0.3px;
+    margin-bottom: 2px;
+  }
+  .g-subtitle {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+  }
+
+  /* ===== LEGEND ===== */
+  .g-legend {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .g-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    letter-spacing: 0.3px;
+  }
+  .g-legend-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+
+  /* ===== CHART BODY ===== */
+  .g-chart {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  /* ===== WEEK HEADER ROW ===== */
+  .g-week-header {
+    display: flex;
+    align-items: center;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #e2e8f0;
+    flex-shrink: 0;
+  }
+  .g-wh-label {
+    width: 200px;
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  .g-wh-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+  }
+  .g-wh-cell {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+  }
+
+  /* ===== ROWS CONTAINER ===== */
+  .g-rows {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    min-height: 0;
+  }
+
+  /* ===== PHASE HEADER ===== */
+  .g-phase-row {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .g-phase-label {
+    width: 200px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+  .g-phase-pip {
+    width: 4px;
+    height: 13px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .g-phase-sep {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, #cbd5e1, transparent 80%);
+  }
+
+  /* ===== TASK ROW ===== */
+  .g-task-row {
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+    flex-shrink: 0;
+    transition: background 0.12s;
+  }
+  .g-task-row:hover {
+    background: rgba(99,102,241,0.04);
+  }
+  .g-task-name {
+    width: 200px;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+    padding-right: 10px;
+    white-space: nowrap;
+    overflow: visible;
+  }
+
+  /* ===== TIMELINE AREA ===== */
+  .g-timeline {
+    flex: 1;
+    position: relative;
+    height: 17px;
+  }
+
+  /* Grid lines - very subtle, behind bars */
+  .g-grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .g-grid-cell {
+    border-right: 1px dashed #b0b8c9;
+  }
+  .g-grid-cell:last-child { border-right: none; }
+
+  /* Bars */
+  .g-bar {
+    position: absolute;
+    height: 100%;
+    border-radius: 4px;
+    z-index: 1;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: transform 0.12s;
+  }
+  .g-task-row:hover .g-bar {
+    transform: scaleY(1.12);
+  }
+
+  /* ===== FOOTER ===== */
+  .g-footer {
+    text-align: center;
+    padding-top: 8px;
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 600;
+    color: #94a3b8;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-top: 1px solid #e2e8f0;
+  }
+</style>
+</head>
+<body>
+
+<div class="gantt-wrapper">
+  <div class="g-header">
+    <div class="g-title">Team Cognition Analysis Platform</div>
+    <div class="g-subtitle">Development Roadmap — 16 Weeks</div>
+  </div>
+
+  <div class="g-legend" id="legend"></div>
+
+  <div class="g-chart">
+    <div class="g-week-header">
+      <div class="g-wh-label">Task</div>
+      <div class="g-wh-grid" id="wkh"></div>
+    </div>
+    <div class="g-rows" id="gb"></div>
+  </div>
+
+  <div class="g-footer">Real-Time Collaborative Workspace · AI-Driven Team Dynamics & Contribution Analysis</div>
+</div>
+
+<script>
+const W = 16;
+
+/* ── Professional, well-contrasted color palette ──
+   Chosen for visibility in low-light rooms on projectors.
+   Solid saturated colors on white bg = high readability. */
+const C = {
+  research:    { bar: '#6366f1', accent: '#6366f1', label: '#4f46e5' },  /* Indigo */
+  platform:    { bar: '#0ea5e9', accent: '#0ea5e9', label: '#0284c7' },  /* Sky blue */
+  ml:          { bar: '#f59e0b', accent: '#f59e0b', label: '#d97706' },  /* Amber */
+  integration: { bar: '#10b981', accent: '#10b981', label: '#059669' },  /* Emerald */
+  docs:        { bar: '#ef4444', accent: '#ef4444', label: '#dc2626' },  /* Red */
+};
+
+/* ── Shortened, clear task names ── */
+const phases = [
+  { label: 'Research & Design', cat: 'research', tasks: [
+    { t: 'Literature Review & Framing',   s:1, d:2 },
+    { t: 'System Architecture & DB',      s:1, d:3 },
+    { t: 'Problem Bank Design',           s:2, d:2 },
+  ]},
+  { label: 'Platform Development', cat: 'platform', tasks: [
+    { t: 'Tech Stack (MERN + Flask)',     s:2, d:2 },
+    { t: 'Room & Session Mgmt',          s:3, d:3 },
+    { t: 'Real-time Chat (Socket.IO)',    s:4, d:3 },
+    { t: 'Voice Input (Speech API)',      s:5, d:3 },
+    { t: 'Whiteboard (Excalidraw)',       s:6, d:3 },
+    { t: 'Code Editor (Monaco)',          s:7, d:2 },
+  ]},
+  { label: 'ML Pipeline', cat: 'ml', tasks: [
+    { t: 'Flask ML Service Setup',        s:7,  d:3 },
+    { t: 'Semantic Encoding (SBERT)',     s:8,  d:3 },
+    { t: 'Zero-shot Classification',      s:8,  d:3 },
+    { t: 'Sentiment Analysis',            s:9,  d:2 },
+    { t: 'Idea Clustering (DBSCAN)',      s:9,  d:3 },
+    { t: 'Comm Network (NetworkX)',       s:10, d:2 },
+    { t: 'Stuck Detection Algorithm',     s:10, d:3 },
+    { t: 'Exploration Score Formula',     s:11, d:2 },
+  ]},
+  { label: 'Report & Integration', cat: 'integration', tasks: [
+    { t: 'Team Intelligence Report UI',   s:11, d:3 },
+    { t: 'Node.js ↔ Flask Integration',   s:12, d:2 },
+    { t: 'End-to-End Testing',            s:13, d:2 },
+    { t: 'Eval & Parameter Tuning',       s:14, d:2 },
+  ]},
+  { label: 'Delivery', cat: 'docs', tasks: [
+    { t: 'Project Documentation',         s:14, d:3 },
+    { t: 'Demo Preparation',              s:15, d:2 },
+  ]}
+];
+
+/* ── Legend ── */
+const legendData = [
+  { cat: 'research',    label: 'Research & Design' },
+  { cat: 'platform',    label: 'Platform Dev' },
+  { cat: 'ml',          label: 'ML Pipeline' },
+  { cat: 'integration', label: 'Integration & Testing' },
+  { cat: 'docs',        label: 'Delivery' },
+];
+const legendEl = document.getElementById('legend');
+legendData.forEach(d => {
+  const item = document.createElement('div');
+  item.className = 'g-legend-item';
+  item.innerHTML = `<div class="g-legend-dot" style="background:${C[d.cat].accent}"></div>${d.label}`;
+  legendEl.appendChild(item);
+});
+
+/* ── Week Headers ── */
+const wkh = document.getElementById('wkh');
+for (let i = 1; i <= W; i++) {
+  const el = document.createElement('div');
+  el.className = 'g-wh-cell';
+  el.textContent = `W${i}`;
+  wkh.appendChild(el);
+}
+
+/* ── Build rows ── */
+const gb = document.getElementById('gb');
+phases.forEach(phase => {
+  const ph = document.createElement('div');
+  ph.className = 'g-phase-row';
+  ph.innerHTML = `
+    <div class="g-phase-label" style="color:${C[phase.cat].label}">
+      <div class="g-phase-pip" style="background:${C[phase.cat].accent}"></div>
+      ${phase.label}
+    </div>
+    <div class="g-phase-sep"></div>`;
+  gb.appendChild(ph);
+
+  phase.tasks.forEach(task => {
+    const row = document.createElement('div');
+    row.className = 'g-task-row';
+    const left  = ((task.s - 1) / W * 100).toFixed(3);
+    const width = (task.d / W * 100).toFixed(3);
+    let cells = '';
+    for (let i = 0; i < W; i++) cells += `<div class="g-grid-cell"></div>`;
+    row.innerHTML = `
+      <div class="g-task-name">${task.t}</div>
+      <div class="g-timeline">
+        <div class="g-grid">${cells}</div>
+        <div class="g-bar" style="left:${left}%;width:${width}%;background:${C[phase.cat].bar}" title="Week ${task.s}–${task.s + task.d - 1}"></div>
+      </div>`;
+    gb.appendChild(row);
+  });
+});
+</script>
+
+</body>
+</html>

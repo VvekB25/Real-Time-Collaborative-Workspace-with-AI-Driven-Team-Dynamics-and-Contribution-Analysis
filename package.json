@@ -1,0 +1,17 @@
+{
+  "name": "collab-lens",
+  "version": "1.0.0",
+  "description": "Real-Time Collaborative Workspace — root orchestrator",
+  "scripts": {
+    "dev":   "node scripts/start-services.js",
+    "start": "node scripts/start-services.js --prod",
+    "stop":  "node scripts/stop-services.js",
+    "health":"node scripts/check-health.js",
+    "seed:reports": "node scripts/seed-sample-reports.js"
+  },
+  "dependencies": {
+    "concurrently": "*",
+    "tree-kill": "*"
+  }
+}
+
